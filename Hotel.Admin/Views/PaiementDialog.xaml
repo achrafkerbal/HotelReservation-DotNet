@@ -1,0 +1,28 @@
+<Window x:Class="Hotel.Admin.Views.PaiementDialog" Style="{StaticResource DialogWindow}"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajouter un paiement"
+        Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <StackPanel Margin="20">
+        <TextBlock Text="Réservation (avec solde à payer) *"/>
+        <ComboBox x:Name="ReservationBox" Margin="0,4,0,2" Padding="5"
+                  DisplayMemberPath="Libelle" SelectedValuePath="Id"
+                  SelectionChanged="Reservation_Changed"/>
+        <TextBlock x:Name="InfoText" Foreground="Gray" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Montant (MAD) *"/>
+        <TextBox x:Name="MontantBox" Margin="0,4,0,10" Padding="5"/>
+
+        <TextBlock Text="Mode de paiement *"/>
+        <ComboBox x:Name="ModeBox" Margin="0,4,0,10" Padding="5"/>
+
+        <TextBlock x:Name="ErrorText" Foreground="Firebrick" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Annuler" IsCancel="True" Padding="14,6" Margin="0,0,8,0"/>
+            <Button Content="Enregistrer" IsDefault="True" Padding="14,6" Click="Save_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

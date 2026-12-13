@@ -1,0 +1,8 @@
+hero.svg : illustration du bandeau d'accueil.
+  Pour une vraie photo : copiez-la ici (par exemple hero.jpg) puis, dans wwwroot/css/site.css,
+  remplacez  url('/img/hero.svg')  par  url('/img/hero.jpg').
+
+rooms/ : images des types de chambre.
+  Le site cherche  rooms/<libelle en minuscules>.jpg|jpeg|png|webp|svg  (ex. rooms/simple.jpg, rooms/familiale.jpg, rooms/suite.jpg).
+  Il suffit de copier votre photo avec ce nom : elle remplace l'illustration automatiquement (sans toucher au code).
+  Autre possibilite : renseigner la table ImagesTypeChambre (colonne Chemin, par exemple /img/rooms/suite.jpg).

@@ -1,0 +1,110 @@
+@model List<TypeChambre>
+@{
+    ViewData["Title"] = "Accueil";
+    var demain = DateTime.Today.AddDays(1).ToString("yyyy-MM-dd");
+    var apresDemain = DateTime.Today.AddDays(2).ToString("yyyy-MM-dd");
+    var today = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<!-- Bandeau d'accueil -->
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-eyebrow">GESTION HÔTEL</div>
+        <h1 class="hero-title">Réservez votre séjour<br />en toute simplicité</h1>
+        <p class="hero-text">Découvrez nos chambres confortables, comparez les disponibilités et réservez en quelques clics.</p>
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+            <a class="btn btn-gold btn-lg" asp-controller="Reservation" asp-action="Search">@Html.Raw(Icons.Svg("bed", 20)) Réserver maintenant</a>
+            <a class="btn-ghost" href="#chambres"><span class="play">@Html.Raw(Icons.Svg("play", 14))</span> Voir nos chambres</a>
+        </div>
+    </div>
+</section>
+
+<!-- Barre de recherche posée sur le bandeau -->
+<div class="container">
+    <form method="get" asp-controller="Reservation" asp-action="Search" class="search-bar">
+        <div class="search-field">
+            <span class="search-ico">@Html.Raw(Icons.Svg("pin", 20))</span>
+            <div class="flex-grow-1">
+                <label for="h-arrivee">Arrivée</label>
+                <input type="date" id="h-arrivee" name="arrivee" min="@today" value="@demain" required />
+            </div>
+        </div>
+        <div class="search-field">
+            <span class="search-ico">@Html.Raw(Icons.Svg("calendar", 20))</span>
+            <div class="flex-grow-1">
+                <label for="h-depart">Départ</label>
+                <input type="date" id="h-depart" name="depart" min="@demain" value="@apresDemain" required />
+            </div>
+        </div>
+        <div class="search-field">
+            <span class="search-ico">@Html.Raw(Icons.Svg("bed", 20))</span>
+            <div class="flex-grow-1">
+                <label for="h-type">Type de chambre</label>
+                <select id="h-type" name="typeId">
+                    <option value="">Toutes les chambres</option>
+                    @foreach (var t in Model)
+                    {
+                        <option value="@t.Id">@t.Libelle</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="search-field">
+            <span class="search-ico">@Html.Raw(Icons.Svg("user", 20))</span>
+            <div class="flex-grow-1">
+                <label for="h-pers">Voyageurs</label>
+                <select id="h-pers" name="personnes">
+                    @for (var i = 1; i <= 6; i++)
+                    {
+                        <option value="@i" selected="@(i == 2)">@i @(i == 1 ? "adulte" : "adultes")</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-navy search-btn">@Html.Raw(Icons.Svg("search", 18)) Rechercher</button>
+    </form>
+</div>
+
+<!-- Nos chambres -->
+<section class="container mt-5 pt-3" id="chambres">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title">Nos chambres</h2>
+        <a class="small fw-semibold text-decoration-none link-navy" asp-controller="Reservation" asp-action="Search">Voir toutes les chambres @Html.Raw(Icons.Svg("arrow", 16))</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted">Aucune chambre n'est disponible pour le moment.</p>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var t in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="room-card h-100">
+                        <div class="room-media">
+                            <partial name="_RoomImage" model="t" />
+                            <span class="room-badge">@t.Libelle</span>
+                        </div>
+                        <div class="room-body">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <h3 class="room-name">Chambre @t.Libelle</h3>
+                                <div class="text-end text-nowrap">
+                                    <span class="room-price">@t.TarifNuit.ToString("N0") DH</span>
+                                    <span class="text-muted small"> / nuit</span>
+                                </div>
+                            </div>
+                            <p class="text-muted small mt-2 mb-3">@t.Description</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small text-muted d-inline-flex align-items-center gap-1">@Html.Raw(Icons.Svg("user", 16)) @(t.Capacite == 1 ? "1 personne" : $"Jusqu'à {t.Capacite} personnes")</span>
+                                <a class="btn btn-gold btn-sm px-3" asp-controller="Reservation" asp-action="Search"
+                                   asp-route-typeId="@t.Id" asp-route-arrivee="@demain" asp-route-depart="@apresDemain" asp-route-personnes="1">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</section>

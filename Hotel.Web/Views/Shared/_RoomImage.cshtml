@@ -1,0 +1,28 @@
+@model TypeChambre
+@inject IWebHostEnvironment Env
+@{
+    // 1) photo enregistree en base (ImagesTypeChambre)  2) fichier wwwroot/img/rooms/<libelle>.jpg|png|webp|svg  3) image par defaut
+    var img = Model.Images.OrderByDescending(i => i.EstPrincipale).FirstOrDefault();
+    string src;
+    if (img != null && !string.IsNullOrWhiteSpace(img.Chemin))
+    {
+        src = img.Chemin;
+    }
+    else
+    {
+        var decomposed = Model.Libelle.Normalize(System.Text.NormalizationForm.FormD);
+        var slug = new string(decomposed
+            .Where(c => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark)
+            .ToArray()).ToLowerInvariant().Trim().Replace(' ', '-');
+        src = "/img/rooms/default.svg";
+        foreach (var ext in new[] { ".jpg", ".jpeg", ".png", ".webp", ".svg" })
+        {
+            if (System.IO.File.Exists(System.IO.Path.Combine(Env.WebRootPath, "img", "rooms", slug + ext)))
+            {
+                src = "/img/rooms/" + slug + ext;
+                break;
+            }
+        }
+    }
+}
+<img src="@src" class="room-img" alt="@Model.Libelle" loading="lazy" />

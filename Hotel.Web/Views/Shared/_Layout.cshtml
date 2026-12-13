@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] ?? "Accueil") - Gestion Hôtel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+@{
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    var act = ViewContext.RouteData.Values["action"]?.ToString();
+    string Active(bool on) => on ? "active" : "";
+}
+<body>
+    <nav class="navbar navbar-expand-lg site-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">@Html.Raw(Icons.Svg("building", 22))</span>
+                <span class="ms-2 fw-bold brand-text">Gestion Hôtel</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav mx-lg-auto gap-lg-1">
+                    <li class="nav-item"><a class="nav-link @(Active(ctrl == "Home"))" asp-controller="Home" asp-action="Index">@Html.Raw(Icons.Svg("home", 18)) Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#chambres">@Html.Raw(Icons.Svg("bed", 18)) Nos chambres</a></li>
+                    <li class="nav-item"><a class="nav-link @(Active(ctrl == "Reservation" && act == "Search"))" asp-controller="Reservation" asp-action="Search">@Html.Raw(Icons.Svg("calendar", 18)) Réserver</a></li>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item"><a class="nav-link @(Active(ctrl == "Reservation" && act != "Search"))" asp-controller="Reservation" asp-action="Mine">@Html.Raw(Icons.Svg("list", 18)) Mes réservations</a></li>
+                    }
+                </ul>
+                <ul class="navbar-nav align-items-lg-center gap-2">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item d-flex align-items-center gap-2 text-white-50 small">
+                            <span class="avatar">@(User.Identity!.Name?.Substring(0, 1).ToUpper())</span>
+                            <span>Bonjour, <span class="text-white fw-semibold">@User.Identity!.Name</span></span>
+                        </li>
+                        <li class="nav-item">
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-light btn-sm">Déconnexion</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="btn btn-outline-light btn-sm px-3" asp-controller="Account" asp-action="Login">@Html.Raw(Icons.Svg("user", 18)) Connexion</a></li>
+                        <li class="nav-item"><a class="btn btn-gold btn-sm px-3" asp-controller="Account" asp-action="Register">Créer un compte</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="@(ctrl == "Home" ? "" : "container py-4")">
+        <div class="@(ctrl == "Home" ? "container pt-3" : "")">
+        @if (TempData["Success"] is string ok)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @ok
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+            </div>
+        }
+        @if (TempData["Error"] is string ko)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @ko
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+            </div>
+        }
+        </div>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container d-flex flex-wrap justify-content-between py-3 small">
+            <span>&copy; @DateTime.Now.Year Gestion Hôtel</span>
+            <span>Réservation en ligne · Paiement par carte ou à l'hôtel</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

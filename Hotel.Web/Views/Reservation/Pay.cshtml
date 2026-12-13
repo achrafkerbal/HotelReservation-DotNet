@@ -1,0 +1,82 @@
+@model PayViewModel
+@{
+    ViewData["Title"] = "Paiement par carte";
+}
+
+<div class="mb-3">
+    <a asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none">&laquo; Retour à la réservation</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card-soft p-4">
+            <h1 class="h4 mb-1">Paiement par carte</h1>
+            <p class="text-muted">Réservation <b>@Model.Reference</b></p>
+
+            <form asp-action="Pay" method="post" novalidate autocomplete="off">
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div>
+                    <label asp-for="Titulaire" class="form-label"></label>
+                    <input asp-for="Titulaire" class="form-control" autocomplete="cc-name" />
+                    <span asp-validation-for="Titulaire" class="text-danger small"></span>
+                </div>
+
+                <div class="mt-3">
+                    <label class="form-label" for="Numero">Numéro de carte</label>
+                    <input class="form-control" id="Numero" name="Numero" inputmode="numeric" maxlength="23"
+                           placeholder="1234 5678 9012 3456" autocomplete="cc-number" />
+                    <span asp-validation-for="Numero" class="text-danger small"></span>
+                </div>
+
+                <div class="row g-3 mt-0">
+                    <div class="col-6">
+                        <label class="form-label" for="Expiration">Expiration (MM/AA)</label>
+                        <input class="form-control" id="Expiration" name="Expiration" inputmode="numeric" maxlength="5"
+                               placeholder="MM/AA" autocomplete="cc-exp" />
+                        <span asp-validation-for="Expiration" class="text-danger small"></span>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label" for="Cvv">CVV</label>
+                        <input class="form-control" id="Cvv" name="Cvv" inputmode="numeric" maxlength="4"
+                               placeholder="123" autocomplete="cc-csc" />
+                        <span asp-validation-for="Cvv" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-4">Payer @Model.Reste.ToString("N2") DH</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card-soft p-4">
+            <h2 class="h6 text-muted">Récapitulatif</h2>
+            <dl class="row mb-0">
+                <dt class="col-6 fw-normal text-muted">Référence</dt>
+                <dd class="col-6 text-end">@Model.Reference</dd>
+                <dt class="col-6 fw-normal text-muted">Reste à payer</dt>
+                <dd class="col-6 text-end price">@Model.Reste.ToString("N2") DH</dd>
+            </dl>
+            <p class="small text-muted mt-3 mb-0">Les informations de votre carte ne sont pas conservées. Votre réservation sera ensuite vérifiée et confirmée par notre équipe.</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Mise en forme pendant la saisie : 1234 5678 ... et MM/AA
+        document.getElementById('Numero').addEventListener('input', function () {
+            var v = this.value.replace(/\D/g, '').slice(0, 19);
+            this.value = v.replace(/(.{4})/g, '$1 ').trim();
+        });
+        document.getElementById('Expiration').addEventListener('input', function () {
+            var v = this.value.replace(/\D/g, '').slice(0, 4);
+            this.value = v.length > 2 ? v.slice(0, 2) + '/' + v.slice(2) : v;
+        });
+        document.getElementById('Cvv').addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 4);
+        });
+    </script>
+}

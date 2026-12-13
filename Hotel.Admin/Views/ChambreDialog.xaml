@@ -1,0 +1,28 @@
+<Window x:Class="Hotel.Admin.Views.ChambreDialog" Style="{StaticResource DialogWindow}"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="400" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <StackPanel Margin="20">
+        <TextBlock Text="Numéro *"/>
+        <TextBox x:Name="NumeroBox" Margin="0,4,0,10" Padding="5"/>
+
+        <TextBlock Text="Étage *"/>
+        <TextBox x:Name="EtageBox" Margin="0,4,0,10" Padding="5"/>
+
+        <TextBlock Text="Type de chambre *"/>
+        <ComboBox x:Name="TypeBox" Margin="0,4,0,10" Padding="5"
+                  DisplayMemberPath="Libelle" SelectedValuePath="Id"/>
+
+        <TextBlock Text="Statut *"/>
+        <ComboBox x:Name="StatutBox" Margin="0,4,0,10" Padding="5"/>
+
+        <TextBlock x:Name="ErrorText" Foreground="Firebrick" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Annuler" IsCancel="True" Padding="14,6" Margin="0,0,8,0"/>
+            <Button Content="Enregistrer" IsDefault="True" Padding="14,6" Click="Save_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

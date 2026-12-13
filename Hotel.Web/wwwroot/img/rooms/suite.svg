@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="wallsuite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8e1d3"/><stop offset="1" stop-color="#d7cbb4"/></linearGradient>
+<linearGradient id="floorsuite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a4a"/><stop offset="1" stop-color="#5e4530"/></linearGradient>
+<linearGradient id="viewsuite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0e0"/><stop offset=".6" stop-color="#cfe3f3"/><stop offset=".6" stop-color="#3f86b8"/><stop offset="1" stop-color="#1f5f8f"/></linearGradient>
+<linearGradient id="curtsuite" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e1d2"/><stop offset=".5" stop-color="#f6f0e4"/><stop offset="1" stop-color="#ddd3c0"/></linearGradient>
+<radialGradient id="glowsuite"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+<filter id="shsuite" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".25"/></filter>
+</defs>
+<rect width="800" height="500" fill="url(#wallsuite)"/>
+<rect y="378" width="800" height="122" fill="url(#floorsuite)"/>
+<rect y="372" width="800" height="8" fill="#e8dfcd"/>
+<g><rect x="422" y="62" width="316" height="216" rx="4" fill="#f3efe6"/>
+<rect x="430" y="70" width="300" height="200" fill="url(#viewsuite)"/>
+<rect x="577.0" y="70" width="6" height="200" fill="#f3efe6"/>
+<rect x="430" y="160.0" width="300" height="5" fill="#f3efe6"/>
+<rect x="396" y="56" width="34" height="260" fill="url(#curtsuite)"/>
+<rect x="730" y="56" width="34" height="260" fill="url(#curtsuite)"/></g><g><rect x="90" y="90" width="120" height="90" fill="#f4efe4" stroke="#c9a24a" stroke-width="4"/><path d="M98 170 L132.0 126.0 L156.0 153.0 L176.39999999999998 117.0 L202 170 Z" fill="#7d93b8"/><circle cx="183.60000000000002" cy="113.4" r="7" fill="#d9a441"/></g><ellipse cx="410.0" cy="448" rx="350.0" ry="26" fill="#b9a98d" opacity=".85"/><g filter="url(#shsuite)">
+<rect x="54" y="170" width="312" height="150" rx="16" fill="#4a3727"/>
+<rect x="60" y="180" width="300" height="120" rx="12" fill="#5d4632"/>
+<rect x="48" y="318" width="324" height="60" rx="8" fill="#6b4f36"/>
+<rect x="54" y="272" width="312" height="84" rx="14" fill="#1f2f5c"/>
+<rect x="70.0" y="244" width="129.0" height="46" rx="14" fill="#fbfaf7" stroke="#e3ddd0"/><rect x="215.0" y="244" width="129.0" height="46" rx="14" fill="#fbfaf7" stroke="#e3ddd0"/><rect x="56" y="318" width="308" height="22" fill="#d4a24c" opacity=".95"/></g><g><circle cx="30" cy="292" r="70" fill="url(#glowsuite)"/>
+<rect x="4" y="332" width="52" height="46" rx="4" fill="#6b4f36"/>
+<rect x="27" y="306" width="6" height="26" fill="#c9a24a"/>
+<path d="M8 306 L16 270 H44 L52 306 Z" fill="#fbeccb"/></g><g filter="url(#shsuite)"><rect x="470" y="300" width="230" height="78" rx="14" fill="#2c3a5a"/>
+<rect x="458" y="318" width="26" height="66" rx="10" fill="#34456b"/><rect x="686" y="318" width="26" height="66" rx="10" fill="#34456b"/>
+<rect x="486" y="276" width="94" height="52" rx="12" fill="#3a4d78"/><rect x="590" y="276" width="94" height="52" rx="12" fill="#3a4d78"/></g>
+<rect x="510" y="410" width="150" height="14" rx="4" fill="#4a3727"/><rect x="524" y="424" width="6" height="22" fill="#4a3727"/><rect x="640" y="424" width="6" height="22" fill="#4a3727"/>
+</svg>

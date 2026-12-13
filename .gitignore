@@ -1,0 +1,22 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+
+# Logs
+logs/
+*.log
+
+# Secrets locaux
+appsettings.Development.json
+appsettings.Local.json
+
+# Divers
+.DS_Store
+Thumbs.db

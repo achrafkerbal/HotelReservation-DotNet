@@ -1,0 +1,68 @@
+@model SearchViewModel
+@{
+    ViewData["Title"] = "Réserver";
+    var arr = Model.Arrivee.ToString("yyyy-MM-dd");
+    var dep = Model.Depart.ToString("yyyy-MM-dd");
+    var today = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<h1 class="h3 mb-3">Rechercher une chambre</h1>
+
+<form method="get" asp-action="Search" class="card-soft p-3 mb-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+    <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label" for="arrivee">Arrivée</label>
+            <input class="form-control" type="date" id="arrivee" name="arrivee" value="@arr" min="@today" required />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="depart">Départ</label>
+            <input class="form-control" type="date" id="depart" name="depart" value="@dep" min="@today" required />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="personnes">Personnes</label>
+            <input class="form-control" type="number" id="personnes" name="personnes" value="@Model.Personnes" min="1" max="@BookingService.MaxPersonnes" required />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">Rechercher</button>
+        </div>
+    </div>
+</form>
+
+@if (Model.Searched)
+{
+    if (Model.Resultats.Count == 0)
+    {
+        <div class="alert alert-warning">Aucune chambre disponible pour ces critères. Essayez d'autres dates.</div>
+    }
+    else
+    {
+        <h2 class="h5 mb-3">@Model.Resultats.Count type(s) de chambre disponible(s)</h2>
+        <div class="row g-4">
+            @foreach (var o in Model.Resultats)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-soft h-100 d-flex flex-column">
+                        <partial name="_RoomImage" model="o.Type" />
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <h3 class="h5">@o.Type.Libelle</h3>
+                            <p class="text-muted small flex-grow-1">@o.Type.Description</p>
+                            <div class="small text-muted mb-2">
+                                Jusqu'à @o.Type.Capacite personne(s) · @o.Disponibles chambre(s) libre(s)
+                            </div>
+                            <div class="d-flex justify-content-between align-items-end mb-3">
+                                <span class="text-muted small">@o.Type.TarifNuit.ToString("N0") DH × @o.Nuits nuit(s)</span>
+                                <span class="price">@o.Total.ToString("N0") DH</span>
+                            </div>
+                            <a class="btn btn-primary" asp-action="Review"
+                               asp-route-typeId="@o.Type.Id"
+                               asp-route-arrivee="@arr"
+                               asp-route-depart="@dep"
+                               asp-route-personnes="@Model.Personnes">Réserver</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+}

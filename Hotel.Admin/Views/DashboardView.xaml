@@ -1,0 +1,247 @@
+<UserControl x:Class="Hotel.Admin.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Carte blanche arrondie avec ombre légère -->
+        <Style x:Key="CardBox" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="14" ShadowDepth="1" Opacity="0.06" Color="Black"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CardTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,14"/>
+        </Style>
+
+        <!-- Bouton d'action rapide -->
+        <Style x:Key="QuickBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F3F4F6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer x:Name="MainScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="0,0,10,10">
+
+            <!-- En-tête : salutation + date -->
+            <DockPanel Margin="0,0,0,18">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Padding="14,9" Margin="0,0,10,0">
+                        <TextBlock x:Name="DateText" FontWeight="Medium"/>
+                    </Border>
+                    <Button Content="Actualiser" Padding="14,9" Click="Refresh_Click"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock x:Name="Greeting" FontSize="28" FontWeight="Bold"/>
+                    <TextBlock Text="Voici un aperçu de l'activité de votre hôtel aujourd'hui."
+                               Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0" FontSize="14"/>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Cartes de statistiques (remplies par le code) -->
+            <UniformGrid x:Name="CardsPanel" Columns="4"/>
+
+            <!-- Ligne : occupation / évolution / actions rapides -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="1.4*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBox}" Margin="0,0,16,0">
+                    <StackPanel>
+                        <TextBlock Text="Occupation des chambres" Style="{StaticResource CardTitle}"/>
+                        <Grid Width="150" Height="150" HorizontalAlignment="Center">
+                            <Canvas x:Name="DonutCanvas" Width="150" Height="150"/>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock x:Name="DonutPct" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Occupé" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                        <WrapPanel HorizontalAlignment="Center" Margin="0,14,0,0">
+                            <StackPanel Orientation="Horizontal" Margin="8,0">
+                                <Border Width="12" Height="12" CornerRadius="3" Background="#13244A" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="OccText" Margin="6,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="8,0">
+                                <Border Width="12" Height="12" CornerRadius="3" Background="#E6CFA0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="DispoText" Margin="6,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock x:Name="TotalText" FontWeight="SemiBold" Margin="8,0"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBox}" Margin="0,0,16,0">
+                    <StackPanel>
+                        <TextBlock Text="Évolution des réservations (7 derniers jours)" Style="{StaticResource CardTitle}"/>
+                        <Canvas x:Name="LineCanvas" Height="170" SizeChanged="LineCanvas_SizeChanged"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="Actions rapides" Style="{StaticResource CardTitle}"/>
+                        <UniformGrid Columns="3">
+                            <Button Style="{StaticResource QuickBtn}" Tag="Réservations" Click="Quick_Click" Margin="0,0,4,0">
+                                <StackPanel>
+                                    <Border Width="48" Height="48" CornerRadius="12" Background="#E8ECF6">
+                                        <Path Style="{StaticResource Icon}" Data="{StaticResource IconCalendar}" Width="22" Height="22" Stroke="#13244A" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Nouvelle réservation" TextWrapping="Wrap" TextAlignment="Center" FontSize="12" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource QuickBtn}" Tag="Chambres" Click="Quick_Click" Margin="0,0,4,0">
+                                <StackPanel>
+                                    <Border Width="48" Height="48" CornerRadius="12" Background="#FBF3E2">
+                                        <Path Style="{StaticResource Icon}" Data="{StaticResource IconBed}" Width="22" Height="22" Stroke="#BF8D38" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Ajouter une chambre" TextWrapping="Wrap" TextAlignment="Center" FontSize="12" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource QuickBtn}" Tag="Clients" Click="Quick_Click" Margin="0,0,4,0">
+                                <StackPanel>
+                                    <Border Width="48" Height="48" CornerRadius="12" Background="#E8ECF6">
+                                        <Path Style="{StaticResource Icon}" Data="{StaticResource IconUserPlus}" Width="22" Height="22" Stroke="#13244A" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Ajouter un client" TextWrapping="Wrap" TextAlignment="Center" FontSize="12" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Button>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Ligne : dernières réservations / répartition par type -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.7*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBox}" Margin="0,0,16,0">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <Button DockPanel.Dock="Right" Content="Voir toutes →" Tag="Réservations" Click="Quick_Click"
+                                    Background="Transparent" BorderThickness="0" Foreground="#13244A" Padding="6,2"/>
+                            <TextBlock Text="Dernières réservations" FontSize="16" FontWeight="Bold"/>
+                        </DockPanel>
+                        <DataGrid x:Name="RecentGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                  CanUserSortColumns="False" CanUserAddRows="False" BorderThickness="0"
+                                  HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                  ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                  PreviewMouseWheel="Grid_PreviewMouseWheel">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Référence" Binding="{Binding Reference}" Width="150"/>
+                                <DataGridTextColumn Header="Client" Binding="{Binding Client}" Width="*"/>
+                                <DataGridTextColumn Header="Ch." Binding="{Binding Chambre}" Width="56"/>
+                                <DataGridTextColumn Header="Arrivée" Binding="{Binding Arrivee, StringFormat={}{0:dd/MM/yyyy}}" Width="100"/>
+                                <DataGridTemplateColumn Header="Statut" Width="120">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="10" Padding="10,3" HorizontalAlignment="Left">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="#F3F4F6"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Statut}" Value="EnAttente">
+                                                                <Setter Property="Background" Value="#FEF3C7"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Statut}" Value="Confirmee">
+                                                                <Setter Property="Background" Value="#DCFCE7"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Statut}" Value="Annulee">
+                                                                <Setter Property="Background" Value="#FEE2E2"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <TextBlock FontSize="12" FontWeight="Medium">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Text" Value="{Binding Statut}"/>
+                                                            <Setter Property="Foreground" Value="#4B5563"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Statut}" Value="EnAttente">
+                                                                    <Setter Property="Text" Value="En attente"/>
+                                                                    <Setter Property="Foreground" Value="#B45309"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Statut}" Value="Confirmee">
+                                                                    <Setter Property="Text" Value="Confirmée"/>
+                                                                    <Setter Property="Foreground" Value="#15803D"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Statut}" Value="Annulee">
+                                                                    <Setter Property="Text" Value="Annulée"/>
+                                                                    <Setter Property="Foreground" Value="#B91C1C"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Statut}" Value="Terminee">
+                                                                    <Setter Property="Text" Value="Terminée"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="Répartition par type de chambre" Style="{StaticResource CardTitle}" TextWrapping="Wrap"/>
+                        <Canvas x:Name="PieCanvas" Width="150" Height="150" HorizontalAlignment="Center"/>
+                        <StackPanel x:Name="PieLegend" Margin="0,14,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Alertes -->
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,10">
+                        <Button DockPanel.Dock="Right" Content="Tout marquer comme lu" Padding="10,5" Click="MarkRead_Click"/>
+                        <TextBlock x:Name="AlertTitle" Text="Alertes" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <ListBox x:Name="AlertList" Height="180" BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Margin="6,6"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,91 @@
+@model Reservation
+@{
+    ViewData["Title"] = "Réservation " + Model.Reference;
+    var st = UiHelpers.Statut(Model.Statut);
+    var nuits = (Model.DateDepart - Model.DateArrivee).Days;
+    var paye = Model.Paiements.Where(p => p.Statut == "Valide").Sum(p => p.Montant);
+    var reste = Model.MontantTotal - paye;
+    var peutVoucher = Model.Statut == "Confirmee" || Model.Statut == "Terminee";
+    var peutPayer = (Model.Statut == "EnAttente" || Model.Statut == "Confirmee") && reste > 0;
+    var peutAnnuler = (Model.Statut == "EnAttente" || Model.Statut == "Confirmee") && Model.DateArrivee.Date > DateTime.Today;
+}
+
+<div class="mb-3">
+    <a asp-action="Mine" class="text-decoration-none">&laquo; Mes réservations</a>
+</div>
+
+<div class="card-soft p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start mb-3">
+        <div>
+            <h1 class="h3 mb-1">@Model.Reference</h1>
+            <span class="badge text-bg-@st.Css fs-6">@st.Label</span>
+        </div>
+        <div class="text-end">
+            <div class="text-muted small">Montant total</div>
+            <div class="price">@Model.MontantTotal.ToString("N2") DH</div>
+        </div>
+    </div>
+
+    <p class="text-muted">@UiHelpers.Message(Model.Statut)</p>
+
+    <div class="row g-4 mt-1">
+        <div class="col-md-6">
+            <h2 class="h6 text-muted">Séjour</h2>
+            <dl class="row mb-0">
+                <dt class="col-5 fw-normal text-muted">Arrivée</dt><dd class="col-7">@Model.DateArrivee.ToString("dd/MM/yyyy")</dd>
+                <dt class="col-5 fw-normal text-muted">Départ</dt><dd class="col-7">@Model.DateDepart.ToString("dd/MM/yyyy")</dd>
+                <dt class="col-5 fw-normal text-muted">Durée</dt><dd class="col-7">@nuits nuit(s)</dd>
+                <dt class="col-5 fw-normal text-muted">Personnes</dt><dd class="col-7">@Model.NbPersonnes</dd>
+            </dl>
+        </div>
+        <div class="col-md-6">
+            <h2 class="h6 text-muted">Chambre et paiement</h2>
+            <dl class="row mb-0">
+                <dt class="col-5 fw-normal text-muted">Type</dt><dd class="col-7">@Model.Chambre?.TypeChambre?.Libelle</dd>
+                <dt class="col-5 fw-normal text-muted">Chambre</dt><dd class="col-7">@Model.Chambre?.Numero</dd>
+                <dt class="col-5 fw-normal text-muted">Déjà payé</dt><dd class="col-7">@paye.ToString("N2") DH</dd>
+                <dt class="col-5 fw-normal text-muted">Reste à payer</dt><dd class="col-7">@reste.ToString("N2") DH</dd>
+            </dl>
+        </div>
+    </div>
+
+    @if (peutVoucher)
+    {
+        <div class="card-soft p-3 mb-3 d-inline-block text-center">
+            <img src="@Url.Action("Qr", new { id = Model.Id })" alt="QR code de la réservation" width="180" height="180" />
+            <div class="small text-muted mt-1">QR code de la réservation @Model.Reference</div>
+        </div>
+    }
+
+    @if (peutPayer || peutAnnuler || paye > 0 || peutVoucher)
+    {
+        <hr />
+        <div class="d-flex flex-wrap gap-2">
+        @if (peutVoucher)
+        {
+            <a class="btn btn-gold d-inline-flex align-items-center gap-2" asp-action="Voucher" asp-route-id="@Model.Id">@Html.Raw(Icons.Svg("ticket")) Télécharger le bon de réservation (PDF)</a>
+        }
+        @if (paye > 0)
+        {
+            <a class="btn btn-outline-primary d-inline-flex align-items-center gap-2" asp-action="Receipt" asp-route-id="@Model.Id">@Html.Raw(Icons.Svg("file")) Télécharger le reçu (PDF)</a>
+        }
+        @if (peutPayer)
+        {
+            <a class="btn btn-primary d-inline-flex align-items-center gap-2" asp-action="Pay" asp-route-id="@Model.Id">@Html.Raw(Icons.Svg("card", 18)) Payer par carte (@reste.ToString("N2") DH)</a>
+        }
+        @if (peutAnnuler)
+        {
+        <form asp-action="Cancel" asp-route-id="@Model.Id" method="post"
+              onsubmit="return confirm('Voulez-vous vraiment annuler cette réservation ?');">
+            <button type="submit" class="btn btn-outline-danger">Annuler la réservation</button>
+        </form>
+        }
+        </div>
+    }
+</div>
+
+@if (TempData["Receipt"] as string == Model.Id.ToString())
+{
+    <!-- Telechargement automatique du recu juste apres le paiement -->
+    <iframe src="@Url.Action("Receipt", new { id = Model.Id })" style="display:none" title="Reçu"></iframe>
+}

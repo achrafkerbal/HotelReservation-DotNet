@@ -1,0 +1,55 @@
+@model ReviewViewModel
+@{
+    ViewData["Title"] = "Confirmer la réservation";
+    var arr = Model.Arrivee.ToString("yyyy-MM-dd");
+    var dep = Model.Depart.ToString("yyyy-MM-dd");
+}
+
+<h1 class="h3 mb-3">Récapitulatif de votre réservation</h1>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card-soft">
+            <partial name="_RoomImage" model="Model.Offre.Type" />
+            <div class="p-3">
+                <h2 class="h5">@Model.Offre.Type.Libelle</h2>
+                <p class="text-muted mb-0">@Model.Offre.Type.Description</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card-soft p-4">
+            <dl class="row mb-0">
+                <dt class="col-6 text-muted fw-normal">Arrivée</dt>
+                <dd class="col-6 text-end">@Model.Arrivee.ToString("dd/MM/yyyy")</dd>
+                <dt class="col-6 text-muted fw-normal">Départ</dt>
+                <dd class="col-6 text-end">@Model.Depart.ToString("dd/MM/yyyy")</dd>
+                <dt class="col-6 text-muted fw-normal">Durée</dt>
+                <dd class="col-6 text-end">@Model.Offre.Nuits nuit(s)</dd>
+                <dt class="col-6 text-muted fw-normal">Personnes</dt>
+                <dd class="col-6 text-end">@Model.Personnes</dd>
+                <dt class="col-6 text-muted fw-normal">Tarif / nuit</dt>
+                <dd class="col-6 text-end">@Model.Offre.Type.TarifNuit.ToString("N2") DH</dd>
+            </dl>
+            <hr />
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">Total</span>
+                <span class="price">@Model.Offre.Total.ToString("N2") DH</span>
+            </div>
+            <p class="small text-muted mt-3">
+                Votre demande sera <b>vérifiée et confirmée par notre équipe</b>. Vous pourrez ensuite <b>payer par carte</b> en ligne ou régler à l'hôtel.
+            </p>
+
+            <form asp-action="Create" method="post">
+                <input type="hidden" name="typeId" value="@Model.Offre.Type.Id" />
+                <input type="hidden" name="arrivee" value="@arr" />
+                <input type="hidden" name="depart" value="@dep" />
+                <input type="hidden" name="personnes" value="@Model.Personnes" />
+                <button type="submit" class="btn btn-primary w-100">Confirmer la demande</button>
+            </form>
+            <a class="btn btn-link w-100 mt-2" asp-action="Search"
+               asp-route-arrivee="@arr" asp-route-depart="@dep" asp-route-personnes="@Model.Personnes">Modifier ma recherche</a>
+        </div>
+    </div>
+</div>

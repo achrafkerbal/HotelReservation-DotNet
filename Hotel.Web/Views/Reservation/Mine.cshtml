@@ -1,0 +1,97 @@
+@model MineViewModel
+@{
+    ViewData["Title"] = "Mes réservations";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-2 mb-md-0">Mes réservations</h1>
+    <a class="btn btn-primary" asp-action="Search">Nouvelle réservation</a>
+</div>
+
+<form method="get" asp-action="Mine" class="card-soft p-3 mb-3">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label" for="statut">Statut</label>
+            <select class="form-select" id="statut" name="statut">
+                <option value="" selected="@(string.IsNullOrEmpty(Model.Statut))">Tous</option>
+                <option value="EnAttente" selected="@(Model.Statut == "EnAttente")">En attente de validation</option>
+                <option value="Confirmee" selected="@(Model.Statut == "Confirmee")">Confirmée</option>
+                <option value="Annulee" selected="@(Model.Statut == "Annulee")">Annulée</option>
+                <option value="Terminee" selected="@(Model.Statut == "Terminee")">Terminée</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="tri">Trier par</label>
+            <select class="form-select" id="tri" name="tri">
+                <option value="" selected="@(string.IsNullOrEmpty(Model.Tri))">Plus récentes</option>
+                <option value="arrivee" selected="@(Model.Tri == "arrivee")">Date d'arrivée</option>
+                <option value="montant" selected="@(Model.Tri == "montant")">Montant</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-outline-primary w-100">Filtrer</button>
+        </div>
+    </div>
+</form>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="alert alert-info">Aucune réservation trouvée.</div>
+}
+else
+{
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Référence</th>
+                        <th>Chambre</th>
+                        <th>Arrivée</th>
+                        <th>Départ</th>
+                        <th class="text-end">Montant</th>
+                        <th>Statut</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.Items)
+                    {
+                        var st = UiHelpers.Statut(r.Statut);
+                        <tr>
+                            <td class="fw-semibold">@r.Reference</td>
+                            <td>@r.Chambre?.TypeChambre?.Libelle <span class="text-muted">(@r.Chambre?.Numero)</span></td>
+                            <td>@r.DateArrivee.ToString("dd/MM/yyyy")</td>
+                            <td>@r.DateDepart.ToString("dd/MM/yyyy")</td>
+                            <td class="text-end">@r.MontantTotal.ToString("N2") DH</td>
+                            <td>
+                                <span class="badge text-bg-@st.Css">@st.Label</span>
+                                @if (r.Paiements.Where(p => p.Statut == "Valide").Sum(p => p.Montant) >= r.MontantTotal)
+                                {
+                                    <span class="badge text-bg-info ms-1">Payée</span>
+                                }
+                            </td>
+                            <td class="text-end"><a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@r.Id">Détails</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <span class="text-muted small">@Model.Total résultat(s) · page @Model.Page / @Model.TotalPages</span>
+        <div class="btn-group">
+            @if (Model.Page > 1)
+            {
+                <a class="btn btn-outline-secondary btn-sm" asp-action="Mine"
+                   asp-route-page="@(Model.Page - 1)" asp-route-statut="@Model.Statut" asp-route-tri="@Model.Tri">&laquo; Précédent</a>
+            }
+            @if (Model.Page < Model.TotalPages)
+            {
+                <a class="btn btn-outline-secondary btn-sm" asp-action="Mine"
+                   asp-route-page="@(Model.Page + 1)" asp-route-statut="@Model.Statut" asp-route-tri="@Model.Tri">Suivant &raquo;</a>
+            }
+        </div>
+    </div>
+}

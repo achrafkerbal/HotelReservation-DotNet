@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="wallfamiliale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe9de"/><stop offset="1" stop-color="#dfd4bf"/></linearGradient>
+<linearGradient id="floorfamiliale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a4a"/><stop offset="1" stop-color="#5e4530"/></linearGradient>
+<linearGradient id="viewfamiliale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0e0"/><stop offset=".6" stop-color="#cfe3f3"/><stop offset=".6" stop-color="#3f86b8"/><stop offset="1" stop-color="#1f5f8f"/></linearGradient>
+<linearGradient id="curtfamiliale" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e1d2"/><stop offset=".5" stop-color="#f6f0e4"/><stop offset="1" stop-color="#ddd3c0"/></linearGradient>
+<radialGradient id="glowfamiliale"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+<filter id="shfamiliale" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".25"/></filter>
+</defs>
+<rect width="800" height="500" fill="url(#wallfamiliale)"/>
+<rect y="378" width="800" height="122" fill="url(#floorfamiliale)"/>
+<rect y="372" width="800" height="8" fill="#e8dfcd"/>
+<g><rect x="602" y="82" width="156" height="176" rx="4" fill="#f3efe6"/>
+<rect x="610" y="90" width="140" height="160" fill="url(#viewfamiliale)"/>
+<rect x="677.0" y="90" width="6" height="160" fill="#f3efe6"/>
+<rect x="610" y="162.0" width="140" height="5" fill="#f3efe6"/>
+<rect x="576" y="76" width="34" height="220" fill="url(#curtfamiliale)"/>
+<rect x="750" y="76" width="34" height="220" fill="url(#curtfamiliale)"/></g><g><rect x="130" y="80" width="110" height="80" fill="#f4efe4" stroke="#c9a24a" stroke-width="4"/><path d="M138 150 L168.5 112.0 L190.5 136.0 L209.2 104.0 L232 150 Z" fill="#7d93b8"/><circle cx="215.8" cy="100.8" r="7" fill="#d9a441"/></g><ellipse cx="400.0" cy="448" rx="310.0" ry="26" fill="#c9b79a" opacity=".85"/><g filter="url(#shfamiliale)">
+<rect x="54" y="170" width="272" height="150" rx="16" fill="#4a3727"/>
+<rect x="60" y="180" width="260" height="120" rx="12" fill="#5d4632"/>
+<rect x="48" y="318" width="284" height="60" rx="8" fill="#6b4f36"/>
+<rect x="54" y="272" width="272" height="84" rx="14" fill="#23407a"/>
+<rect x="70.0" y="244" width="109.0" height="46" rx="14" fill="#fbfaf7" stroke="#e3ddd0"/><rect x="195.0" y="244" width="109.0" height="46" rx="14" fill="#fbfaf7" stroke="#e3ddd0"/><rect x="56" y="318" width="268" height="22" fill="#d4a24c" opacity=".95"/></g><g><circle cx="360" cy="292" r="70" fill="url(#glowfamiliale)"/>
+<rect x="334" y="332" width="52" height="46" rx="4" fill="#6b4f36"/>
+<rect x="357" y="306" width="6" height="26" fill="#c9a24a"/>
+<path d="M338 306 L346 270 H374 L382 306 Z" fill="#fbeccb"/></g><g filter="url(#shfamiliale)">
+<rect x="404" y="170" width="182" height="150" rx="16" fill="#4a3727"/>
+<rect x="410" y="180" width="170" height="120" rx="12" fill="#5d4632"/>
+<rect x="398" y="318" width="194" height="60" rx="8" fill="#6b4f36"/>
+<rect x="404" y="272" width="182" height="84" rx="14" fill="#a3463c"/>
+<rect x="420.0" y="244" width="134.0" height="46" rx="14" fill="#fbfaf7" stroke="#e3ddd0"/></g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1730"/>
+      <stop offset=".55" stop-color="#3b3a6e"/>
+      <stop offset=".8" stop-color="#c9784a"/>
+      <stop offset="1" stop-color="#f0b36b"/>
+    </linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c3b63"/>
+      <stop offset="1" stop-color="#0d2038"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9c9ae"/>
+      <stop offset="1" stop-color="#b9a584"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#sky)"/>
+  <!-- bâtiment -->
+  <g>
+    <rect x="860" y="130" width="700" height="150" fill="url(#wall)"/>
+    <rect x="800" y="270" width="800" height="170" fill="url(#wall)"/>
+    <rect x="780" y="125" width="780" height="10" fill="#8f7c5c"/>
+    <rect x="740" y="265" width="860" height="10" fill="#8f7c5c"/>
+    <!-- fenêtres éclairées -->
+    <g fill="#ffd27a">
+      <rect x="890" y="160" width="90" height="90"/><rect x="1010" y="160" width="90" height="90"/>
+      <rect x="1130" y="160" width="90" height="90"/><rect x="1250" y="160" width="90" height="90"/>
+      <rect x="1370" y="160" width="90" height="90"/>
+      <rect x="840" y="300" width="100" height="110"/><rect x="970" y="300" width="100" height="110"/>
+      <rect x="1100" y="300" width="100" height="110"/><rect x="1230" y="300" width="100" height="110"/>
+      <rect x="1360" y="300" width="100" height="110"/>
+    </g>
+    <g fill="#8f7c5c" opacity=".55">
+      <rect x="935" y="160" width="4" height="90"/><rect x="1055" y="160" width="4" height="90"/>
+      <rect x="1175" y="160" width="4" height="90"/><rect x="1295" y="160" width="4" height="90"/>
+      <rect x="1415" y="160" width="4" height="90"/>
+    </g>
+  </g>
+  <!-- terrasse + piscine -->
+  <rect x="0" y="440" width="1600" height="260" fill="#2b2a3c"/>
+  <rect x="600" y="470" width="1000" height="200" rx="10" fill="url(#pool)"/>
+  <g fill="#ffd27a" opacity=".35">
+    <rect x="880" y="480" width="90" height="140"/><rect x="1010" y="480" width="90" height="140"/>
+    <rect x="1140" y="480" width="90" height="140"/><rect x="1270" y="480" width="90" height="140"/>
+  </g>
+  <!-- palmiers -->
+  <g fill="#0a1224">
+    <rect x="740" y="250" width="10" height="200"/>
+    <path d="M745 250 C700 220 650 230 620 262 C670 245 710 250 745 262 Z"/>
+    <path d="M745 250 C790 215 845 225 872 262 C825 243 785 250 745 262 Z"/>
+    <path d="M745 250 C720 195 745 170 760 160 C752 195 755 225 745 262 Z"/>
+    <rect x="1590" y="230" width="10" height="220"/>
+    <path d="M1595 230 C1550 200 1500 210 1470 242 C1520 225 1560 230 1595 242 Z"/>
+    <path d="M1595 230 C1560 190 1535 185 1520 190 C1550 205 1575 220 1595 242 Z"/>
+  </g>
+  <!-- transats -->
+  <g fill="#e8dcc6" opacity=".9">
+    <rect x="900" y="640" width="90" height="10" rx="4"/><rect x="1030" y="640" width="90" height="10" rx="4"/>
+    <rect x="1160" y="640" width="90" height="10" rx="4"/><rect x="1290" y="640" width="90" height="10" rx="4"/>
+  </g>
+</svg>

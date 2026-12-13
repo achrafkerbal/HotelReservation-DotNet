@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Database/">
+    <File Path="Database/HotelDB.sql" />
+  </Folder>
+  <Project Path="Hotel.Data/Hotel.Data.csproj" />
+  <Project Path="Hotel.Admin/Hotel.Admin.csproj" />
+  <Project Path="Hotel.Web/Hotel.Web.csproj" />
+</Solution>

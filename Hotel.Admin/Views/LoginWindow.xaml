@@ -1,0 +1,60 @@
+<Window x:Class="Hotel.Admin.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestion Hôtel - Connexion"
+        Width="900" Height="540"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Style="{StaticResource DialogWindow}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.1*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Panneau de presentation : photo + voile bleu nuit -->
+        <Grid Grid.Column="0">
+            <Grid.Background>
+                <ImageBrush ImageSource="/Assets/login.jpg" Stretch="UniformToFill" AlignmentX="Right"/>
+            </Grid.Background>
+            <Border>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#E60B1730" Offset="0"/>
+                        <GradientStop Color="#990B1730" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel VerticalAlignment="Center" Margin="48">
+                    <Border Width="52" Height="52" CornerRadius="12" Background="#26D4A24C" HorizontalAlignment="Left">
+                        <Path Style="{StaticResource Icon}" Data="{StaticResource IconBuilding}" Width="26" Height="26"
+                              Stroke="#D4A24C" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="GESTION HÔTEL" Foreground="#D4A24C" FontWeight="Bold" FontSize="13"
+                               Margin="0,26,0,8"/>
+                    <TextBlock Text="Espace administration" FontSize="30" FontWeight="Bold" Foreground="White"
+                               TextWrapping="Wrap"/>
+                    <TextBlock Text="Chambres, clients, réservations et paiements : tout votre hôtel au même endroit."
+                               Foreground="#CBD5E1" FontSize="14" TextWrapping="Wrap" LineHeight="22" Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Formulaire -->
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="52,0">
+            <TextBlock Text="Connexion" FontSize="26" FontWeight="Bold"/>
+            <TextBlock Text="Accès réservé aux administrateurs et au personnel."
+                       Foreground="{StaticResource MutedBrush}" Margin="0,6,0,28"/>
+
+            <TextBlock Text="Email" FontWeight="Medium"/>
+            <TextBox x:Name="EmailBox" Margin="0,6,0,16" Padding="10,8" Text="admin@hotel.com"/>
+
+            <TextBlock Text="Mot de passe" FontWeight="Medium"/>
+            <PasswordBox x:Name="PasswordBox" Margin="0,6,0,10" Padding="10,8"/>
+
+            <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}"
+                       Margin="0,0,0,10" TextWrapping="Wrap" MinHeight="18"/>
+
+            <Button Content="Se connecter" IsDefault="True" Padding="12,11" FontSize="14" Click="Login_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

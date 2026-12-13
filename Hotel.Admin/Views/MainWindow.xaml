@@ -1,0 +1,137 @@
+<Window x:Class="Hotel.Admin.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestion Hôtel - Back-office"
+        Width="1280" Height="760" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Style="{StaticResource AppWindow}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Menu latéral -->
+        <Border Grid.Column="0" Background="{StaticResource SidebarBrush}">
+            <DockPanel>
+                <!-- Logo -->
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="22,26,20,22">
+                    <Border Width="40" Height="40" CornerRadius="10" Background="#D4A24C">
+                        <Path Style="{StaticResource Icon}" Data="{StaticResource IconBuilding}" Width="22" Height="22"
+                              Stroke="#0B1730" HorizontalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Gestion Hôtel" Foreground="White" FontSize="17" FontWeight="Bold"/>
+                        <TextBlock Text="Back-office" Foreground="#94A3B8" FontSize="11"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Utilisateur connecté + déconnexion -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="16,12,16,20">
+                    <Border Height="1" Background="#1F3566" Margin="0,0,0,14"/>
+                    <StackPanel Orientation="Horizontal" Margin="2,0,0,12">
+                        <Border Width="36" Height="36" CornerRadius="18" Background="#D4A24C">
+                            <TextBlock x:Name="SideInitials" Foreground="#0B1730" FontWeight="Bold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="UserText" Foreground="#E2E8F0" FontSize="12"
+                                   TextWrapping="Wrap" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Content="Déconnexion" Click="Logout_Click"
+                            Background="Transparent" BorderBrush="#2A4580" Foreground="#E2E8F0"/>
+                </StackPanel>
+
+                <!-- Navigation -->
+                <StackPanel x:Name="NavPanel" Margin="14,0">
+                    <TextBlock Text="MENU" Foreground="#D4A24C" FontSize="11" FontWeight="SemiBold" Margin="14,4,0,6"/>
+                    <RadioButton GroupName="Nav" Style="{StaticResource NavItem}" Tag="Tableau de bord" x:Name="NavDashboard" IsChecked="True" Click="Nav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource IconHome}"/>
+                            <TextBlock Text="Tableau de bord" Margin="12,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton GroupName="Nav" Style="{StaticResource NavItem}" Tag="Réservations" Click="Nav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource IconCalendar}"/>
+                            <TextBlock Text="Réservations" Margin="12,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton GroupName="Nav" Style="{StaticResource NavItem}" Tag="Clients" Click="Nav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource IconUsers}"/>
+                            <TextBlock Text="Clients" Margin="12,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton GroupName="Nav" Style="{StaticResource NavItem}" Tag="Paiements" Click="Nav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource IconCard}"/>
+                            <TextBlock Text="Paiements" Margin="12,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <TextBlock Text="HÔTEL" Foreground="#D4A24C" FontSize="11" FontWeight="SemiBold" Margin="14,18,0,6"/>
+                    <RadioButton GroupName="Nav" Style="{StaticResource NavItem}" Tag="Chambres" Click="Nav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource IconBed}"/>
+                            <TextBlock Text="Chambres" Margin="12,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton GroupName="Nav" Style="{StaticResource NavItem}" Tag="Types de chambres" Click="Nav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource IconTag}"/>
+                            <TextBlock Text="Types de chambres" Margin="12,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <TextBlock Text="ADMINISTRATION" Foreground="#D4A24C" FontSize="11" FontWeight="SemiBold" Margin="14,18,0,6"/>
+                    <RadioButton GroupName="Nav" Style="{StaticResource NavItem}" Tag="Utilisateurs" Click="Nav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource IconShield}"/>
+                            <TextBlock Text="Utilisateurs" Margin="12,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Colonne de droite : barre du haut + contenu -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="68"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Barre du haut -->
+            <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1">
+                <DockPanel Margin="24,0">
+                    <!-- Profil -->
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Grid Margin="0,0,20,0" VerticalAlignment="Center">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource IconBell}" Width="22" Height="22" Stroke="#4B5563"/>
+                            <Border x:Name="BellDot" Width="10" Height="10" CornerRadius="5" Background="#EF4444"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,-2,0" Visibility="Collapsed"/>
+                        </Grid>
+                        <Border Width="40" Height="40" CornerRadius="20" Background="#D4A24C">
+                            <TextBlock x:Name="TopInitials" Foreground="#0B1730" FontWeight="Bold" FontSize="15"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="TopName" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Recherche : Entrée = ouvre les réservations filtrées -->
+                    <Border Background="#F3F4F6" CornerRadius="10" Width="420" HorizontalAlignment="Left" Height="40">
+                        <DockPanel>
+                            <Path DockPanel.Dock="Left" Style="{StaticResource Icon}" Data="{StaticResource IconSearch}" Stroke="#6B7280" Margin="14,0,6,0"/>
+                            <TextBox x:Name="GlobalSearch" BorderThickness="0" Background="Transparent"
+                                     VerticalContentAlignment="Center" Padding="4,0"
+                                     KeyDown="GlobalSearch_KeyDown"/>
+                        </DockPanel>
+                    </Border>
+                </DockPanel>
+            </Border>
+
+            <!-- Zone de contenu : chaque module s'affiche ici -->
+            <ContentControl x:Name="ContentHost" Grid.Row="1" Margin="28,22"/>
+        </Grid>
+    </Grid>
+</Window>
